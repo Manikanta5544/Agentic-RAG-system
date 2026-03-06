@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+venv/
+dist/
+build/
+
+# Runtime artefacts
+chroma_db/
+data/
+
+# IDE
+.vscode/
+.idea/
