@@ -87,3 +87,39 @@ def _fmt_chunks(chunks: list[dict]) -> str:
             f"{c['text']}"
         )
     return "\n\n---\n\n".join(parts)
+
+
+_MATH_KW = {"cagr","compound","growth","2030","target","forecast","annual","project","rate"}
+_COMP_KW = {"compare","concentration","pure-play","pure play","dedicated","south-west",
+            "cork","region","national","vs","versus","against"}
+_FACT_KW = {"how many","total","number","jobs","employ","reported","stated","exactly",
+            "cite","where","what is","what are"}
+
+
+def node_normalize(s: State) -> State:
+    q = s["query"].lower()
+    resolved = []
+    for alias, canon in REGION_ALIASES.items():
+        if alias in q:
+            q = q.replace(alias, canon)
+            resolved.append(f"'{alias}'→'{canon}'")
+    s["norm_query"] = q
+    _step(s, "normalize", f"Query: '{s['query']}'",
+          obs=f"Normalized: '{q}'" + (f" [{', '.join(resolved)}]" if resolved else ""))
+    return s
+
+
+def node_classify(s: State) -> State:
+    q = s["norm_query"]
+    math = sum(kw in q for kw in _MATH_KW)
+    comp = sum(kw in q for kw in _COMP_KW)
+    fact = sum(kw in q for kw in _FACT_KW)
+    if math >= 2 or ("2030" in q and "cagr" in q):
+        qtype = "mathematical"
+    elif comp >= 2 or ("cork" in q and ("concentration" in q or "pure" in q)):
+        qtype = "comparative"
+    else:
+        qtype = "factual"
+    s["qtype"] = qtype
+    _step(s, "classify", f"Scores math={math} comp={comp} fact={fact}", obs=f"Type: {qtype}")
+    return s
