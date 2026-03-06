@@ -37,5 +37,38 @@ def _col():
     return _chroma_col
 
 
+def _model():
+    global _embed_model
+    if _embed_model is None:
+        from sentence_transformers import SentenceTransformer
+        _embed_model = SentenceTransformer(EMBED_MODEL)
+    return _embed_model
+
+
+def _ensure_bm25():
+    global _bm25, _bm25_corpus, _bm25_metas
+    if _bm25 is not None:
+        return
+    from rank_bm25 import BM25Okapi
+    data  = _col().get(include=["documents", "metadatas"])
+    docs  = data.get("documents") or []
+    metas = data.get("metadatas") or []
+    if not docs:
+        return
+    _bm25_corpus = docs
+    _bm25_metas  = metas
+    tokenised = [re.findall(r"\w+", d.lower()) for d in docs]
+    _bm25 = BM25Okapi(tokenised)
+    log.info(f"BM25 index built over {len(docs)} documents")
+
+
 def chunk_count() -> int:
     return _col().count()
+
+
+def invalidate() -> None:
+    """Reset singletons after re-ingestion."""
+    global _chroma_col, _bm25, _bm25_corpus, _bm25_metas, _embed_model
+    _chroma_col = _bm25 = _embed_model = None
+    _bm25_corpus = []
+    _bm25_metas  = []
