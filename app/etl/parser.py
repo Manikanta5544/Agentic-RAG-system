@@ -76,3 +76,63 @@ def _classify(text: str, current: str) -> tuple[str, str]:
         if keyword in tl:
             return sec, prec
     return current, "exact"
+
+
+def _chunk_text(text: str, page: int, pdf_page: int,
+                section: str, precision: str) -> list[Chunk]:
+    words = text.split()
+    if not words:
+        return []
+    chunks, start, idx = [], 0, 0
+    while start < len(words):
+        end = min(start + CHUNK_SIZE, len(words))
+        body = " ".join(words[start:end])
+        cid  = hashlib.md5(f"{pdf_page}_{idx}_{body[:60]}".encode()).hexdigest()[:14]
+        chunks.append(Chunk(body, page, pdf_page, section, precision, cid))
+        idx += 1
+        if end == len(words):
+            break
+        start += CHUNK_SIZE - CHUNK_OVERLAP
+    return chunks
+
+
+# Table processors 
+
+def _table_chunk(text: str, page: int, section: str) -> Chunk:
+    cid = hashlib.md5(f"table_{section}_{text[:60]}".encode()).hexdigest()[:14]
+    return Chunk(text, page, 0, "table", "exact", cid)
+
+def _process_table32(rows: list[list], page: int) -> dict:
+    """Table 3.2 — regional offices. Enrich with computed concentration."""
+    records = []
+    cork = ireland = None
+    for row in rows[1:]:
+        if not any(c for c in row if c):
+            continue
+        vals = [str(v or "").strip() for v in row]
+        region = vals[0] if vals else ""
+        def _int(s: str) -> int:
+            try: return int(re.sub(r"[^\d]", "", s))
+            except: return 0
+        total = _int(vals[1]) if len(vals) > 1 else 0
+        ded   = _int(vals[2]) if len(vals) > 2 else 0
+        div   = _int(vals[3]) if len(vals) > 3 else 0
+        rec   = {"region": region, "total": total, "dedicated": ded, "diversified": div,
+                 "pct": round(ded/total*100, 4) if total else 0}
+        records.append(rec)
+        if "cork" in region.lower():    cork    = rec
+        if "ireland" in region.lower(): ireland = rec
+
+    c = cork    or {"total": CORK_TOTAL,   "dedicated": CORK_DEDICATED}
+    i = ireland or {"total": NAT_TOTAL,    "dedicated": NAT_DEDICATED}
+    return {
+        "table_id": "table_3_2", "page": page,
+        "records": records,
+        "computed": {
+            "cork_total":    c["total"],    "cork_dedicated":    c["dedicated"],
+            "cork_pct":      round(c["dedicated"] / c["total"] * 100, 4),
+            "nat_total":     i["total"],    "nat_dedicated":     i["dedicated"],
+            "nat_pct":       round(i["dedicated"] / i["total"] * 100, 4),
+            "diff_pp":       round((c["dedicated"]/c["total"] - i["dedicated"]/i["total"]) * 100, 4),
+        },
+    }
