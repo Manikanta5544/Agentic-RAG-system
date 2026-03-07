@@ -10,6 +10,7 @@ build/
 # Runtime artifacts
 chroma_db/
 *.logs
+logs/
 
 # IDE
 .vscode/
