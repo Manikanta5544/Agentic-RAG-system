@@ -4,8 +4,6 @@ import json
 import logging
 import re
 from collections import defaultdict
-from functools import lru_cache
-from pathlib import Path
 from typing import Optional
 
 from app.config import (
@@ -123,7 +121,6 @@ def search(query: str, top_k: int = TOP_K,
             if scores[idx] <= 0:
                 continue
             # Synthesise an id for BM25 results using first 80 chars of doc
-            fake_id = re.sub(r"\W", "", _bm25_corpus[idx][:40])
             bm25_ranked.append((f"bm25_{idx}", scores[idx]))
             id_to_doc[f"bm25_{idx}"]  = _bm25_corpus[idx]
             id_to_meta[f"bm25_{idx}"] = _bm25_metas[idx] if idx < len(_bm25_metas) else {}
@@ -151,13 +148,18 @@ def search(query: str, top_k: int = TOP_K,
     return results[:top_k]
 
 
+_tables_cache = None
+
 def get_table(table_id: str) -> Optional[dict]:
-    """Direct structured table lookup (bypasses vector search entirely)."""
-    path = LOGS_DIR / "tables.json"
-    if not path.exists():
-        return None
-    tables = json.loads(path.read_text())
-    return tables.get(table_id)
+    global _tables_cache
+
+    if _tables_cache is None:
+        path = LOGS_DIR / "tables.json"
+        if not path.exists():
+            return None
+        _tables_cache = json.loads(path.read_text())
+
+    return _tables_cache.get(table_id)
 
 
 def chunk_count() -> int:

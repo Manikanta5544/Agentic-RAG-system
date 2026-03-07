@@ -50,7 +50,7 @@ def regional_concentration(
         ),
         "human": (
             f"The South-West (Cork region) has a pure-play concentration of {r_pct:.2f}% "
-            f"({region_ded} dedicated out of {region_total} total offices, Table 3.2, p.{29}). "
+            f"({region_ded} dedicated out of {region_total} total offices, Table 3.2). "
             f"The national average is {n_pct:.2f}% ({nat_ded} of {nat_total}). "
             f"Cork is {abs(diff):.2f} percentage points {direction} the national average."
         ),

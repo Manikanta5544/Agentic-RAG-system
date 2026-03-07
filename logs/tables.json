@@ -1,0 +1,124 @@
+{
+  "table_3_2": {
+    "table_id": "table_3_2",
+    "page": 28,
+    "records": [
+      {
+        "region": "Cork",
+        "total": 129,
+        "dedicated": 37,
+        "diversified": 92,
+        "pct": 28.6822
+      },
+      {
+        "region": "Galway",
+        "total": 39,
+        "dedicated": 8,
+        "diversified": 31,
+        "pct": 20.5128
+      },
+      {
+        "region": "Dublin",
+        "total": 397,
+        "dedicated": 100,
+        "diversified": 297,
+        "pct": 25.1889
+      },
+      {
+        "region": "Limerick",
+        "total": 30,
+        "dedicated": 3,
+        "diversified": 27,
+        "pct": 10.0
+      },
+      {
+        "region": "Belfast",
+        "total": 86,
+        "dedicated": 31,
+        "diversified": 55,
+        "pct": 36.0465
+      },
+      {
+        "region": "Ireland",
+        "total": 734,
+        "dedicated": 191,
+        "diversified": 543,
+        "pct": 26.0218
+      }
+    ],
+    "computed": {
+      "cork_total": 129,
+      "cork_dedicated": 37,
+      "cork_pct": 28.6822,
+      "nat_total": 734,
+      "nat_dedicated": 191,
+      "nat_pct": 26.0218,
+      "diff_pp": 2.6604
+    }
+  },
+  "table_7_1": {
+    "table_id": "table_7_1",
+    "page": 53,
+    "records": [
+      {
+        "year": "2021",
+        "gva": "€1,075,523,670 (current estimate)",
+        "employment": "7,351 (current estimate)"
+      },
+      {
+        "year": "2022",
+        "gva": "€1,183,076,038 (projection)",
+        "employment": "8,086 (projection)"
+      },
+      {
+        "year": "2023",
+        "gva": "€1,301,383,641",
+        "employment": "8,895"
+      },
+      {
+        "year": "2024",
+        "gva": "€1,431,522,005",
+        "employment": "9,784"
+      },
+      {
+        "year": "2025",
+        "gva": "€1,574,674,206",
+        "employment": "10,763"
+      },
+      {
+        "year": "2026",
+        "gva": "€1,732,141,627",
+        "employment": "11,839"
+      },
+      {
+        "year": "2027",
+        "gva": "€1,905,355,789",
+        "employment": "13,023"
+      },
+      {
+        "year": "2028",
+        "gva": "€2,095,891,368",
+        "employment": "14,325"
+      },
+      {
+        "year": "2029",
+        "gva": "€2,305,480,505",
+        "employment": "15,758"
+      },
+      {
+        "year": "2030",
+        "gva": "€2,536,028,556 (c. €2.5bn)",
+        "employment": "17,333"
+      }
+    ],
+    "cagr": {
+      "baseline_year": 2021,
+      "baseline_emp": 7351,
+      "target_year": 2030,
+      "target_emp": 17333,
+      "years": 9,
+      "pct": 9.9998,
+      "formula": "(17333/7351)^(1/9)-1 = 0.099998"
+    }
+  }
+}
