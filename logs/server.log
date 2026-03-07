@@ -87,3 +87,14 @@
 2026-03-07 14:38:51,656 [INFO] sentence_transformers.SentenceTransformer: Load pretrained SentenceTransformer: all-MiniLM-L6-v2
 2026-03-07 14:38:53,988 [WARNING] huggingface_hub.file_download: Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
 2026-03-07 14:39:03,655 [INFO] app.etl.ingest: Ingestion done in 16.63s — 43 chunks stored
+2026-03-07 14:58:50,397 [INFO] main: Shutdown
+2026-03-07 14:59:05,176 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:59:05,176 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:59:05,195 [INFO] main: Ready — 43 chunks indexed
+2026-03-07 14:59:08,322 [INFO] main: Shutdown
+2026-03-07 14:59:24,864 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:59:24,864 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:59:24,888 [INFO] main: Ready — 43 chunks indexed
+2026-03-07 14:59:35,920 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:59:35,920 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:59:35,920 [INFO] app.etl.ingest: Already indexed (43 chunks). Pass force=True to re-run.

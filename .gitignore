@@ -7,9 +7,9 @@ venv/
 dist/
 build/
 
-# Runtime artefacts
+# Runtime artifacts
 chroma_db/
-data/
+*.logs
 
 # IDE
 .vscode/
