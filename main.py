@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.api.routes import router
 from app.config import LOGS_DIR
 
 logging.basicConfig(
@@ -66,6 +67,8 @@ async def global_error(request: Request, exc: Exception):
     log.exception(f"Unhandled error on {request.url}")
     return JSONResponse(status_code=500, content={"error": str(exc)})
 
+
+app.include_router(router)
 
 if __name__ == "__main__":
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

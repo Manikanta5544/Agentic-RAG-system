@@ -1,0 +1,51 @@
+2026-03-07 10:15:47,017 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 10:15:47,033 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 10:15:47,033 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:25:59,918 [INFO] main: Shutdown
+2026-03-07 11:26:03,969 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:26:03,969 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:26:03,991 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:26:06,200 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:26:06,205 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:26:06,216 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:29:09,369 [INFO] main: Shutdown
+2026-03-07 11:29:11,956 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:11,956 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:11,972 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:29:13,684 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:13,684 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:13,706 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:29:43,171 [INFO] main: Shutdown
+2026-03-07 11:29:45,630 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:45,633 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:45,643 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:29:47,715 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:47,717 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:47,734 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:29:49,799 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:49,805 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:49,816 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:29:51,713 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:51,717 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:29:51,721 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:30:21,096 [INFO] main: Shutdown
+2026-03-07 11:30:23,647 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:23,647 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:23,664 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:30:25,811 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:25,815 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:25,819 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:30:28,115 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:28,120 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:28,130 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 11:30:30,715 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:30,721 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 11:30:30,731 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 13:21:20,204 [INFO] main: Shutdown
+2026-03-07 13:21:27,091 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 13:21:27,091 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 13:21:27,102 [WARNING] main: Not indexed. Call POST /ingest before querying.
+2026-03-07 14:08:26,753 [INFO] main: Shutdown
+2026-03-07 14:08:31,074 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:08:31,074 [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+2026-03-07 14:08:31,091 [WARNING] main: Not indexed. Call POST /ingest before querying.
